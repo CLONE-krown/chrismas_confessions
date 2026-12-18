@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You 💌</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #092b20, #145239, #08271d);
+    transition: background 1.5s ease;
+    color: white;
+}
+
+/* CHRISTMAS BACKGROUND */
+
+body.christmas {
+    background: linear-gradient(135deg, #092b20, #145239, #08271d);
+}
+
+body.pink-theme {
+    background: linear-gradient(135deg, #ffe0ed, #ffc0d9, #fff0f5);
+    color: #a13d65;
+}
+
+#decoration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating {
+    position: absolute;
+    top: -40px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN CONTENT */
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 6vw, 43px);
+    color: #ffdf80;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #f9e9d0;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.pink-theme .heading {
+    color: #d65b8c;
+}
+
+.pink-theme .subtitle {
+    color: #a64d73;
+}
+
+/* COVER */
+
+.cover {
+    width: 100%;
+    max-width: 380px;
+    padding: 40px 25px;
+    background: linear-gradient(145deg, #fff5d9, #f4d9a9);
+    color: #8c2732;
+    border: 5px solid #d4af37;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    50% { transform: translateY(-10px); }
+}
+
+.cover .icon {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.cover h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.cover p {
+    line-height: 1.7;
+    color: #78504a;
+}
+
+/* FLIP CARD */
+
+.card-area {
+    width: 100%;
+    max-width: 440px;
+    perspective: 1200px;
+    margin: 5px auto 20px;
+}
+
+.card {
+    width: 100%;
+    min-height: 470px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(.2,.7,.2,1);
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    min-height: 470px;
+    padding: 35px 30px;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+}
+
+.front {
+    background: #fff5df;
+    color: #3d4438;
+    border: 5px solid #d4af37;
+}
+
+.back {
+    transform: rotateY(180deg);
+    background: #fff0f5;
+    color: #75405a;
+    border: 5px solid #ee9cbb;
+}
+
+.card-face h2 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 22px;
+    color: #a52a35;
+}
+
+.back h2 {
+    color: #d45e91;
+}
+
+.card-face p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 13px;
+}
+
+.signature {
+    text-align: right;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+/* BUTTONS */
+
+button {
+    font-family: 'Quicksand', sans-serif;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #b51e32;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.pink-button {
+    background: #e779a6;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* FINAL PINK PAGE */
+
+.final-page {
+    display: none;
+    width: 100%;
+    max-width: 470px;
+    padding: 35px 27px;
+    background: rgba(255,255,255,0.83);
+    border: 3px solid #f19cbe;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(183, 77, 123, 0.2);
+    color: #87415f;
+    animation: reveal 1.3s ease;
+    position: relative;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.final-page h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #d45e91;
+    margin-bottom: 20px;
+}
+
+.final-page p {
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.flower {
+    font-size: 35px;
+    margin: 10px;
+}
+
+.final-signature {
+    text-align: center !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px !important;
+    color: #d45e91;
+    margin-top: 20px;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 20;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(800deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+    .container {
+        padding: 25px 13px;
+    }
+
+    .card-area {
+        max-width: 100%;
+    }
+
+    .card, .card-face {
+        min-height: 510px;
+    }
+
+    .card-face {
+        padding: 25px 20px;
+    }
+
+    .card-face h2 {
+        font-size: 23px;
+    }
+
+    .card-face p,
+    .final-page p {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .final-page {
+        padding: 28px 20px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body class="christmas">
+
+<div id="decoration"></div>
+
+<div class="container">
+
+    <!-- COVER -->
+    <div id="cover">
+
+        <h1 class="heading">Merry Christmas! 🎄</h1>
+        <p class="subtitle">A little something made just for you ♡</p>
+
+        <div class="cover">
+            <div class="icon">💌</div>
+            <h2>A Special Letter</h2>
+            <p>
+                Some words are better written than spoken.
+                I hope this little letter makes you smile.
+            </p>
+
+            <br>
+
+            <button onclick="startLetter()">
+                Open Your Letter 🎁
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- FLIP CARD -->
+    <div id="letterSection" class="hidden">
+
+        <h1 class="heading" id="sectionHeading">
+            A Christmas Wish ✨
+        </h1>
+
+        <p class="subtitle" id="sectionSubtitle">
+            Turn the page and read something special.
+        </p>
+
+        <div class="card-area">
+
+            <div class="card" id="flipCard">
+
+                <!-- FIRST SIDE: CHRISTMAS MESSAGE -->
+                <div class="card-face front">
+
+                    <h2>🎄 Merry Christmas! 🎄</h2>
+
+                    <p>Hi!! Merry Christmas! ❤️</p>
+
+                    <p>
+                        Hope u enjoy this day. Anyways, I hope u
+                        always find reason to smile and keep
+                        moving forward.
+                    </p>
+
+                    <p>
+                        You deserve all the happiness this season
+                        brings and more. Even when the days get a
+                        little heavy, remember how far you’ve come
+                        and how much strength you carry with you.
+                    </p>
+
+                    <p>
+                        May the coming year bring you peace of mind,
+                        exciting new memories, and people who
+                        genuinely appreciate you.
+                    </p>
+
+                    <p>
+                        Take things one day at a time, celebrate
+                        the small wins, and don't forget to be kind
+                        to yourself.
+                    </p>
+
+                    <p>
+                        Wishing you warmth, good health, and a
+                        really bright year ahead! 🎄✨
+                    </p>
+
+                    <p class="signature">
+                        With warm wishes ♡
+                    </p>
+
+                </div>
+
+
+                <!-- SECOND SIDE: PINK LOVE LETTER -->
+                <div class="card-face back">
+
+                    <h2>🌷 A Little Something More 🌷</h2>
+
+                    <p>
+                        Sabi nga nila 2nd time the charm. I'll just
+                        grab this opportunity to ask again hehe...
+                    </p>
+
+                    <p>
+                        I'm here again asking for permission to
+                        enter.. a chance to be part of your daily
+                        life, a chance to win your heart and i
+                        genuinely want to know u more what u hate
+                        and what u you like.
+                    </p>
+
+                    <p>
+                        I'm not a fan of promises but I swear that
+                        I won't betray your trust nor make u doubt
+                        if you are enough.
+                    </p>
+
+                    <p>
+                        I didn't come in and just destroy your world
+                        instead I came because I want to be someone
+                        who help u build it, with a simplest word
+                        with a thousand actions....
+                    </p>
+
+                    <p>
+                        May I court you Krish... not in a rush nor
+                        do I plan it to be force at whatever pace
+                        you're comfortable with. 🌷
+                    </p>
+
+                    <p class="signature">
+                        ♡
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+        <div class="buttons" id="navigation">
+
+            <button id="nextButton" onclick="flipCard()">
+                Turn the Page ➜
+            </button>
+
+            <button id="finishButton" class="pink-button hidden"
+                    onclick="showFinal()">
+                One Last Thing 🌷
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FINAL PINK PAGE -->
+    <div class="final-page" id="finalPage">
+
+        <div class="flower">🌸 🌷 🌸</div>
+
+        <h2>For You, Krish ♡</h2>
+
+        <p>
+            And that's everything I wanted to say.
+            No pressure, no rush. I just wanted to let
+            you know how genuine my intentions are.
+        </p>
+
+        <p>
+            Whatever your answer may be, I hope you know
+            that you deserve to be treated with patience,
+            honesty, and kindness.
+        </p>
+
+        <p>
+            Thank you for taking the time to read my little
+            letter. I hope it brought a smile to your face.
+        </p>
+
+        <div class="flower">🌷 💗 🌸</div>
+
+        <p class="final-signature">
+            With sincere intentions,<br>
+            Someone who wants to know you more ♡
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// START LETTER
+function startLetter() {
+
+    document.getElementById("cover").classList.add("hidden");
+
+    document.getElementById("letterSection").classList.remove("hidden");
+
+    createConfetti();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+// FLIP THE CARD
+let isFlipped = false;
+
+function flipCard() {
+
+    const card = document.getElementById("flipCard");
+
+    card.classList.add("flipped");
+
+    isFlipped = true;
+
+    document.getElementById("nextButton").classList.add("hidden");
+
+    document.getElementById("finishButton").classList.remove("hidden");
+
+    document.getElementById("sectionHeading").innerHTML =
+        "A Little Something More 🌷";
+
+    document.getElementById("sectionSubtitle").innerHTML =
+        "Some words come straight from the heart ♡";
+
+    // Change to pink theme
+    document.body.classList.remove("christmas");
+    document.body.classList.add("pink-theme");
+
+    createFlowers();
+    createConfetti();
+}
+
+
+// FINAL PAGE
+function showFinal() {
+
+    document.getElementById("letterSection").classList.add("hidden");
+
+    document.getElementById("finalPage").style.display = "block";
+
+    document.body.classList.add("pink-theme");
+
+    createFlowers();
+    createConfetti();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+// CONFETTI ANIMATION
+function createConfetti() {
+
+    const colors = [
+        "#ffcc00",
+        "#ff4d4d",
+        "#ffffff",
+        "#4ade80",
+        "#ff91af",
+        "#f7b7d2"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.width = (Math.random() * 8 + 5) + "px";
+        piece.style.height = (Math.random() * 12 + 5) + "px";
+
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6000);
+    }
+}
+
+
+// CHRISTMAS SNOW
+function createSnow() {
+
+    if (!document.body.classList.contains("christmas")) return;
+
+    const snow = document.createElement("div");
+
+    snow.className = "floating";
+    snow.innerHTML = "❄️";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 15 + 10) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.getElementById("decoration").appendChild(snow);
+
+    setTimeout(() => snow.remove(), 10000);
+}
+
+
+// PINK FLOWERS
+function createFlowers() {
+
+    const flowers = ["🌸", "🌷", "💗", "🌺", "🌼"];
+
+    for (let i = 0; i < 30; i++) {
+
+        const flower = document.createElement("div");
+
+        flower.className = "floating";
+
+        flower.innerHTML =
+            flowers[Math.floor(Math.random() * flowers.length)];
+
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+        flower.style.animationDuration =
+            (Math.random() * 5 + 5) + "s";
+
+        document.getElementById("decoration").appendChild(flower);
+
+        setTimeout(() => flower.remove(), 10000);
+    }
+}
+
+
+// CONTINUOUS SNOW
+setInterval(createSnow, 400);
+
+</script>
+
+</body>
+</html>
